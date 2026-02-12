@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "PrepPilot AI Interview Coach",
+  "version": "1.0.0",
+  "description": "AI-powered mock interviews and live code-review guidance for LeetCode, HackerRank, and Codeforces",
+  "permissions": ["activeTab", "tabs", "storage", "sidePanel", "scripting"],
+  "host_permissions": [
+    "https://leetcode.com/*",
+    "https://hackerrank.com/*",
+    "https://www.hackerrank.com/*",
+    "https://codeforces.com/*",
+    "https://api.groq.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/serviceWorker.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://leetcode.com/problems/*",
+        "https://hackerrank.com/challenges/*",
+        "https://www.hackerrank.com/challenges/*",
+        "https://codeforces.com/problemset/problem/*",
+        "https://codeforces.com/contest/*/problem/*"
+      ],
+      "js": ["src/content/contentScript.ts"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "src/ui/sidepanel/index.html"
+  },
+  "action": {
+    "default_title": "PrepPilot"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*"],
+      "matches": [
+        "https://leetcode.com/*",
+        "https://hackerrank.com/*",
+        "https://www.hackerrank.com/*",
+        "https://codeforces.com/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' http://localhost:5173; object-src 'self'"
+  }
+}
